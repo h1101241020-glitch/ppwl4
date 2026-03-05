@@ -44,7 +44,24 @@ const app = new Elysia()
     })
   })
 
-  // --- KODE PRAKTIKUM 2 SELESAI DI SINI ---
+
+// --- KODE PRAKTIKUM 3: VALIDASI RESPONSE ---
+  
+  .get("/stats", () => {
+    // Ini adalah data yang akan dikirim server ke user
+    return {
+      total: 100,
+      active: 50
+    };
+  }, {
+    // Ini adalah penjaga gerbang (validasi) untuk output-nya
+    response: t.Object({
+      total: t.Number(),
+      active: t.Number()
+    })
+  })
+
+  // --- KODE PRAKTIKUM 3 SELESAI ---
   .listen(3000);
 
 console.log(`Elysia is running at ${app.server?.hostname}:${app.server?.port}`);
