@@ -102,6 +102,35 @@ const app = new Elysia()
   })
 
   // --- KODE PRAKTIKUM 6 SELESAI ---
+  // --- KODE PRAKTIKUM 7: onError (Custom Validation Error) ---
+
+  // 1. Taruh onError DI ATAS agar bisa memantau error dari route di bawahnya
+  .onError(({ code, set }) => {
+    // Jika tipe error-nya adalah gagal validasi
+    if (code === "VALIDATION") {
+      set.status = 400; // Ubah status HTTP jadi 400
+      
+      return {
+        success: false,
+        error: "Validation Error"
+      };
+    }
+  })
+
+  // 2. Route endpoint POST /login ditaruh DI BAWAH onError
+  .post("/login", ({ body }) => {
+    return {
+      message: "Login berhasil",
+      email: body.email
+    };
+  }, {
+    body: t.Object({
+      email: t.String({ format: "email" }),
+      password: t.String({ minLength: 8 }) 
+    })
+  })
+
+  // --- KODE PRAKTIKUM 7 SELESAI ---
   .listen(3000);
 
 console.log(`Elysia is running at ${app.server?.hostname}:${app.server?.port}`);
