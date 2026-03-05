@@ -84,6 +84,24 @@ const app = new Elysia()
   })
 
   // --- KODE PRAKTIKUM 5 SELESAI ---
+  // --- KODE PRAKTIKUM 6: afterHandle ---
+
+  .get("/product", () => {
+    // Return awal murni hanya mengambil/menyediakan data saja
+    return { id: 1, name: "Laptop" };
+  }, {
+    // afterHandle akan mencegat data di atas sebelum dikirim ke user
+    afterHandle({ response }) {
+      // Kita bungkus/format ulang datanya sesuai permintaan modul
+      return {
+        success: true,
+        Message: "data tersedia",
+        data: response
+      };
+    }
+  })
+
+  // --- KODE PRAKTIKUM 6 SELESAI ---
   .listen(3000);
 
 console.log(`Elysia is running at ${app.server?.hostname}:${app.server?.port}`);
