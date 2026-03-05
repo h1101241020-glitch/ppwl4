@@ -62,29 +62,28 @@ const app = new Elysia()
   })
 
   // --- KODE PRAKTIKUM 3 SELESAI ---
-  // --- KODE PRAKTIKUM 4: MIDDLEWARE ---
+ // --- KODE PRAKTIKUM 5: beforeHandle ---
 
-  // 1. Global Middleware (onRequest)
-  // Ini akan mencetak pesan di terminal setiap kali ada request masuk
-  .onRequest(({ request }) => {
-    console.log(`[${new Date().toLocaleString()}] Ada request masuk ke: ${request.url}`);
-  })
-
-  // 2. Local Middleware (beforeHandle)
-  // Hanya berlaku untuk rute tertentu
   .get("/admin", () => {
-    return { message: "Selamat datang di Dashboard Admin" };
+    // Jika token benar, data ini yang akan dikembalikan (masuk ke handler)
+    return {
+      stats: 99
+    };
   }, {
-    beforeHandle: ({ query, set }) => {
-      // Simulasi cek kunci (token)
-      if (query.token !== "rahasia123") {
-        set.status = 401; // Unauthorized
-        return { message: "Maaf, akses ditolak! Token salah." };
+    // Middleware berjalan sebelum handler utama
+    beforeHandle({ headers, set }) {
+      // Mengecek apakah header Authorization isinya "Bearer 123"
+      if (headers.authorization !== "Bearer 123") {
+        set.status = 401; // Status Unauthorized
+        return {
+          success: false,
+          message: "Unauthorized"
+        };
       }
     }
   })
 
-  // --- KODE PRAKTIKUM 4 SELESAI ---
+  // --- KODE PRAKTIKUM 5 SELESAI ---
   .listen(3000);
 
 console.log(`Elysia is running at ${app.server?.hostname}:${app.server?.port}`);
